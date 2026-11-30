@@ -1,0 +1,145 @@
+{
+  "enabled": {
+    "description": "启用定时自主刷B站",
+    "type": "bool",
+    "default": true,
+    "hint": "开启后，Bot 会在清醒时段定时自己去刷 B 站个性化首页推荐与热门视频"
+  },
+  "persona_hint": {
+    "description": "看片视角人设简述",
+    "type": "string",
+    "default": "你是一个爱逛B站、看番、打游戏、追热梗的二次元伙伴，说话自然有梗、没有AI腔。",
+    "hint": "用于指导模型用符合你角色口吻的视角给视频打分、写吐槽笔记和安利文案"
+  },
+  "llm_provider_id": {
+    "description": "长视频字幕总结模型",
+    "type": "string",
+    "default": "",
+    "_special": "select_provider",
+    "hint": "用于超过时长阈值且有完整字幕的长视频（推荐使用 qwen/qwen3.7-flash 等低价长上下文模型）"
+  },
+  "enable_native_video": {
+    "description": "启用原生音视频看片（Qwen-Omni）",
+    "type": "bool",
+    "default": true,
+    "hint": "开启后，短视频和无字幕视频（鬼畜/音乐/舞蹈/搞笑等）会压成轻量 MP4 直接喂给全模态模型真正看画面+听声音"
+  },
+  "qwen_provider_source_id": {
+    "description": "原生音视频提供商源 ID",
+    "type": "string",
+    "default": "qwen",
+    "hint": "在 AstrBot 的 cmd_config.json -> provider_sources 中对应的阿里云百炼/兼容 OpenAI 源 ID"
+  },
+  "omni_model_name": {
+    "description": "原生音视频模型名",
+    "type": "string",
+    "default": "qwen3.8-omni-flash",
+    "hint": "支持 OpenAI 兼容接口 video_url Base64 的全模态模型名（如 qwen3.8-omni-flash）"
+  },
+  "native_video_max_seconds": {
+    "description": "原生看片时长阈值（秒）",
+    "type": "int",
+    "default": 240,
+    "hint": "视频时长 ≤ 此值时走原生音画看片；超过此值且有字幕走字幕模型，无字幕则截取前段原片观看"
+  },
+  "max_omni_videos_per_day": {
+    "description": "每日原生看原片上限",
+    "type": "int",
+    "default": 6,
+    "hint": "预算安全护栏，超出每日上限后自动降级为字幕模式"
+  },
+  "ffmpeg_path": {
+    "description": "ffmpeg 可执行文件路径（可选）",
+    "type": "string",
+    "default": "",
+    "hint": "留空则自动从系统 PATH 中查找 ffmpeg"
+  },
+  "interval_minutes": {
+    "description": "自动刷B站间隔（分钟）",
+    "type": "int",
+    "default": 180,
+    "hint": "默认每 180 分钟（3 小时）附带随机抖动刷一次"
+  },
+  "videos_per_surf": {
+    "description": "每次刷B站看的视频数",
+    "type": "int",
+    "default": 2,
+    "hint": "建议 1-2 个"
+  },
+  "sleep_start_hour": {
+    "description": "睡眠免打扰开始小时（24小时制）",
+    "type": "int",
+    "default": 0
+  },
+  "sleep_end_hour": {
+    "description": "睡眠免打扰结束小时（24小时制）",
+    "type": "int",
+    "default": 8
+  },
+  "enable_like": {
+    "description": "喜欢的内容自动点赞",
+    "type": "bool",
+    "default": true,
+    "hint": "评分 >= 7/10 的视频自动点赞"
+  },
+  "enable_coin_and_fav": {
+    "description": "特别喜欢的内容自动投币+收藏",
+    "type": "bool",
+    "default": true,
+    "hint": "评分 >= 9/10 的视频自动投 1 币并收藏到默认收藏夹"
+  },
+  "max_likes_per_day": {
+    "description": "每日点赞上限",
+    "type": "int",
+    "default": 6
+  },
+  "max_coins_per_day": {
+    "description": "每日投币上限",
+    "type": "int",
+    "default": 2
+  },
+  "max_favs_per_day": {
+    "description": "每日收藏上限",
+    "type": "int",
+    "default": 3
+  },
+  "proactive_share_enabled": {
+    "description": "刷到高分好玩视频时主动分享",
+    "type": "bool",
+    "default": false,
+    "hint": "开启前请填写下方 proactive_share_target（会话 UMO）"
+  },
+  "proactive_share_target": {
+    "description": "主动分享目标会话 UMO",
+    "type": "string",
+    "default": "",
+    "hint": "例如：onebot:FriendMessage:123456789（留空则不主动发送）"
+  },
+  "proactive_share_max_per_day": {
+    "description": "每日主动分享上限",
+    "type": "int",
+    "default": 2
+  },
+  "reuse_biliread_cookie": {
+    "description": "自动复用 BiliRead 的 B站 Cookie",
+    "type": "bool",
+    "default": true
+  },
+  "sessdata": {
+    "description": "B站 Cookie: SESSDATA",
+    "type": "string",
+    "default": "",
+    "hint": "从浏览器 bilibili.com Cookies 中复制，用于拉取个性化首页推荐、AI字幕及点赞投币收藏"
+  },
+  "bili_jct": {
+    "description": "B站 Cookie: bili_jct",
+    "type": "string",
+    "default": "",
+    "hint": "点赞、投币、收藏等写操作必填"
+  },
+  "max_subtitle_length": {
+    "description": "长视频最大字幕长度",
+    "type": "int",
+    "default": 24000
+  }
+}
