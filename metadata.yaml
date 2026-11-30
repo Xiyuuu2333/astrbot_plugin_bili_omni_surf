@@ -1,0 +1,10 @@
+name: astrbot_plugin_bili_omni_surf
+display_name: Bili Omni Surf（自主刷B站 & 原生音画看片）
+desc: 让 AstrBot 角色每天定时自己摸鱼刷 B 站首页推荐与热门视频：短视频/无字幕视频调用 Qwen-Omni 原生看画面+听声音，长字幕视频用轻量模型极速读字幕；支持自动点赞、特别喜欢时投币+收藏、学习热梗并主动分享给指定会话。
+version: 2.0.0
+author: Xiyuuu2333
+repo: https://github.com/Xiyuuu2333/astrbot_plugin_bili_omni_surf
+support_platforms:
+  - aiocqhttp
+  - qq_official
+astrbot_version: ">=4.27.0"
